@@ -1,0 +1,84 @@
+/* Colours: warm white with purple, rose and soft gold light. Change these to restyle the whole site */
+:root{color-scheme:light;
+--base:#fffaf1;--title:#6a3f8a;--ink:#563d6b;--soft:#704b86;--line:#b48aae;--gold:#c99a4b;
+--edge:linear-gradient(120deg,#a988bd,#d892a2 45%,#dcb164)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--base);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+/* The still background: it stays in place while the page scrolls over it */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/scene-wide.webp) center/cover no-repeat}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+h1{font-size:clamp(46px,7vw,68px);line-height:1.02}
+h2{font-size:34px;line-height:1.1}
+h3{font-size:18px;line-height:1.4}
+p{max-width:62ch}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.in{width:100%;max-width:980px;margin:auto;padding-inline:max(5vw,20px)}
+/* Dashed outline = still to be filled in. Remove the <mark> tags once it is yours. */
+mark{display:inline-block;background:none;color:inherit;border:1px dashed var(--line);padding:.1em .5em}
+
+/* The menu stays at the top while the page scrolls under it */
+header{position:sticky;top:0;z-index:5;background:#fffaf1e0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);border-image:var(--edge) 1}
+nav{display:flex;flex-wrap:wrap;gap:0 26px;padding-block:8px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:first-child{margin-right:auto;font-weight:700}
+nav a:hover{text-decoration:underline}
+nav a[aria-current]:not(:first-child){text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:8px}
+.hi{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:center;padding-block:clamp(28px,6vw,64px) clamp(56px,9vw,104px)}
+.pic{display:grid;place-items:center;aspect-ratio:4/3;border:1px solid var(--line);border-image:var(--edge) 1;text-align:center;padding:8px}
+.pic img{width:100%;height:100%;object-fit:cover}
+.hi p{margin-top:18px;font-size:20px}
+
+/* Each section is a hollow box: a thin outline with the background showing through */
+main{display:grid;gap:24px}
+.box{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px 40px;border:1px solid var(--line);border-image:var(--edge) 1;padding:clamp(24px,4vw,44px)}
+ul{list-style:none;padding:0}
+li+li{margin-top:26px}
+.when,li p{margin-top:6px}
+.when{color:var(--soft);font-size:15px}
+main{padding-bottom:clamp(48px,7vw,88px)}
+.title{padding-block:clamp(28px,5vw,56px) clamp(24px,3vw,36px)}
+.title p{margin-top:14px;font-size:19px}
+.reach{display:flex;gap:2px;margin:8px 0 0 -10px}
+.reach a{display:block;padding:10px;color:#d8bc8c;border:0;text-decoration:none;transition:color .2s}
+.reach a:hover,.reach a:focus-visible{color:#ebb1ce}
+.reach svg{display:block;width:20px;height:20px}
+.hi .about{font-size:17px}
+/* The top buttons glide down to each section */
+html{scroll-behavior:smooth}
+section{scroll-margin-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Projects: a picture on the left, words on the right */
+.project{grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:start}
+.shot{display:grid;place-items:center;aspect-ratio:4/3;border:1px solid var(--line);text-align:center;padding:16px}
+.shot img{width:100%;height:100%;object-fit:cover}
+.project h2{font-size:30px}
+.project .when,.project p{margin-top:10px}
+dl{display:flex;flex-wrap:wrap;gap:20px 40px}
+dt{font-weight:600;color:var(--soft)}
+@media(max-width:640px){
+body::before{background-image:url(../images/scene-tall.webp)}
+nav{gap:0;font-size:15px;justify-content:space-between}nav a:first-child{display:none}
+.hi{grid-template-columns:minmax(0,1fr)}
+.pic{width:100%}
+.box,.project{grid-template-columns:minmax(0,1fr)}
+}
+
+h1,h2,h3,nav a:first-child{color:var(--title)}
+article .when+p{margin-top:8px}
+.soon{text-align:center;padding-top:36px;padding-bottom:48px;color:var(--soft)}
+.soon svg{display:block;margin:0 auto 14px}
+.soon .a{stroke:#d892a2}
+.soon .b{stroke:var(--gold)}
+.soon p{max-width:none;font:600 italic 26px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--title)}
+/* The wheat at the sides (wind.js), and the opening where the words fade in */
+.wind{position:fixed;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;opacity:0;overflow:hidden}
+.wind canvas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes arrive{from{opacity:0;transform:translateY(16px)}}
+@keyframes appear{from{opacity:0}}
+.open header{animation:appear .4s .3s ease-out backwards}
+.open .hi>*,.open section{animation:arrive .55s .35s cubic-bezier(.2,.7,.3,1) backwards}
+.open .hi>:last-child{animation-delay:.42s}
+.open section{animation-delay:.5s}
+.open.now header,.open.now .hi>*,.open.now section{animation-duration:.4s;animation-delay:0s}
