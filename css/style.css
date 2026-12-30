@@ -67,18 +67,20 @@ nav{gap:0;font-size:15px;justify-content:space-between}nav a:first-child{display
 
 h1,h2,h3,nav a:first-child{color:var(--title)}
 article .when+p{margin-top:8px}
-.soon{text-align:center;padding-top:36px;padding-bottom:48px;color:var(--soft)}
-.soon svg{display:block;margin:0 auto 14px}
-.soon .a{stroke:#d892a2}
-.soon .b{stroke:var(--gold)}
-.soon p{max-width:none;font:600 italic 26px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--title)}
+/* The paper: its pages in a frame that scrolls on its own */
+.paper{grid-column:1/-1;margin-top:10px}
+.pages{height:min(640px,78vh);overflow-y:auto;margin-top:14px;padding:10px;border:1px solid var(--line);border-image:var(--edge) 1;background:#f3eaf0}
+.pages img{display:block;width:100%;height:auto;background:#fff}
+.pages img+img{margin-top:10px}
+.open-pdf{display:inline-block;margin-top:16px;padding:10px 22px;border:1px solid var(--line);border-image:var(--edge) 1;color:var(--title);font-weight:600;text-decoration:none}
+.open-pdf:hover{text-decoration:underline}
 /* The wheat at the sides (wind.js), and the opening where the words fade in */
 .wind{position:fixed;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;opacity:0;overflow:hidden}
 .wind canvas{position:absolute;inset:0;width:100%;height:100%}
 @keyframes arrive{from{opacity:0;transform:translateY(16px)}}
 @keyframes appear{from{opacity:0}}
-.open header{animation:appear .4s .3s ease-out backwards}
-.open .hi>*,.open section{animation:arrive .55s .35s cubic-bezier(.2,.7,.3,1) backwards}
-.open .hi>:last-child{animation-delay:.42s}
-.open section{animation-delay:.5s}
+.open header{animation:appear .85s .75s ease-out backwards}
+.open .hi>*,.open section{animation:arrive 1.1s .85s cubic-bezier(.2,.7,.3,1) backwards}
+.open .hi>:last-child{animation-delay:1s}
+.open section{animation-delay:1.15s}
 .open.now header,.open.now .hi>*,.open.now section{animation-duration:.4s;animation-delay:0s}

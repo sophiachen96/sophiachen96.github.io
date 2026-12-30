@@ -2,7 +2,7 @@
 // blow past, then it settles and softens as the words fade in. After that it stays completely still.
 function wheat(opening) {
   const root = document.documentElement;
-  const HOLD = .4, END = 1.5;                // seconds: when the wheat starts to settle, and when it is still
+  const HOLD = 1, END = 3.2;                // seconds: when the wheat starts to settle, and when it is still
   // The same numbers every time, so that the wheat is identical on each page and each visit
   let seed = 7; const R = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
   const W = innerWidth, H = innerHeight, phone = W < 641, U = Math.min(H / 800, 1.25), TAU = 6.2832, REST = phone ? .2 : .3, TALL = .66;   // REST: how strong the still wheat is. TALL: how high all the wheat grows
@@ -106,8 +106,8 @@ function wheat(opening) {
     t += Math.min(.1, (now - last) / 1000) * hurry; last = now;
     if (t >= END) { on.forEach(e => removeEventListener(e, skip)); return still(); }
     const settle = ease((t - HOLD) / (END - HOLD));
-    box.style.opacity = ease(t / .25) * (1 - (1 - REST) * settle);
-    paint(t, (.35 + .65 * ease(t / .35)) * (1 - settle), 1 - ease((t - HOLD) / .9));
+    box.style.opacity = ease(t / .4) * (1 - (1 - REST) * settle);
+    paint(t, (.35 + .65 * ease(t / .5)) * (1 - settle), 1 - ease((t - HOLD) / 1.8));
     requestAnimationFrame(frame);
   });
 }
