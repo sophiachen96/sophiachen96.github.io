@@ -79,16 +79,10 @@ article .when+p{margin-top:8px}
 .pages img+img{margin-top:10px}
 .open-pdf{display:inline-block;margin-top:16px;padding:10px 22px;border:1px solid var(--line);border-image:var(--edge) 1;color:var(--title);font-weight:600;text-decoration:none}
 .open-pdf:hover{text-decoration:underline}
-/* The bottom of every page: copyright at the far left, a poem on my Chinese name at the right.
-   The font file holds only the characters of the poem, so new characters need a new file */
-@font-face{font-family:Brush;src:url(../fonts/brush.woff2) format("woff2");font-display:swap}
+/* The bottom of every page: copyright at the far left, a poem on my Chinese name at the right. */
 footer{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 clamp(20px,2.6vw,40px) 28px}
 footer p{white-space:nowrap;color:var(--soft);font-size:15px}
-.poem{display:flex;flex-direction:row-reverse;gap:9px;color:var(--title);font:34px/1.05 Brush,"Xingkai SC",KaiTi,serif;writing-mode:horizontal-tb}
-.poem span{display:flex;align-items:center;writing-mode:vertical-rl}
-.poem span:nth-child(2){margin-top:20px}
-.poem span:nth-child(3){margin-top:40px}
-.poem i{margin-top:9px;padding:4px 1px;border:1px solid;border-radius:3px;color:#c4606c;font:16px/1.05 Brush,KaiTi,serif}
+.poem{flex:none}
 /* The wheat at the sides (wind.js), and the opening where the words fade in */
 .wind{position:fixed;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;opacity:0;overflow:hidden}
 .wind canvas{position:absolute;inset:0;width:100%;height:100%}
