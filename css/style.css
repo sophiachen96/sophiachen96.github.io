@@ -3,18 +3,18 @@
 --base:#fffaf1;--title:#6a3f8a;--ink:#563d6b;--soft:#704b86;--line:#b48aae;--gold:#c99a4b;
 --edge:linear-gradient(120deg,#a988bd,#d892a2 45%,#dcb164)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--base);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--base);color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
 /* The still background: it stays in place while the page scrolls over it */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/scene-wide.webp) center/cover no-repeat}
 h1,h2,h3,p,dl,dd,ul{margin:0}
-h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
-h1{font-size:clamp(46px,7vw,68px);line-height:1.02}
-h2{font-size:34px;line-height:1.1}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400}
+h1{font-size:clamp(44px,6.2vw,62px);line-height:1.08}
+h2{font-size:31px;line-height:1.1}
 h3{font-size:18px;line-height:1.4}
 p{max-width:62ch}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
-.in{width:100%;max-width:980px;margin:auto;padding-inline:max(5vw,20px)}
+.in{width:100%;max-width:980px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
 /* Dashed outline = still to be filled in. Remove the <mark> tags once it is yours. */
 mark{display:inline-block;background:none;color:inherit;border:1px dashed var(--line);padding:.1em .5em}
 
@@ -53,7 +53,7 @@ section{scroll-margin-top:84px}
 .project{grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:start}
 .shot{display:grid;place-items:center;aspect-ratio:4/3;border:1px solid var(--line);text-align:center;padding:16px}
 .shot img{width:100%;height:100%;object-fit:cover}
-.project h2{font-size:30px}
+.project h2{font-size:31px}
 .project .when,.project p{margin-top:10px}
 dl{display:flex;flex-wrap:wrap;gap:20px 40px}
 dt{font-weight:600;color:var(--soft)}
@@ -71,7 +71,7 @@ article .when+p{margin-top:8px}
 .soon svg{display:block;margin:0 auto 14px}
 .soon .a{stroke:#d892a2}
 .soon .b{stroke:var(--gold)}
-.soon p{max-width:none;font:600 italic 26px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--title)}
+.soon p{max-width:none;font:25px/1.3 Newsreader,Georgia,serif;color:var(--title)}
 /* The paper: its pages in a frame that scrolls on its own */
 .paper{grid-column:1/-1;margin-top:10px}
 .pages{height:min(640px,78vh);overflow-y:auto;margin-top:14px;padding:10px;border:1px solid var(--line);border-image:var(--edge) 1;background:#f3eaf0}
@@ -79,13 +79,23 @@ article .when+p{margin-top:8px}
 .pages img+img{margin-top:10px}
 .open-pdf{display:inline-block;margin-top:16px;padding:10px 22px;border:1px solid var(--line);border-image:var(--edge) 1;color:var(--title);font-weight:600;text-decoration:none}
 .open-pdf:hover{text-decoration:underline}
+/* The bottom of every page: copyright at the far left, a poem on my Chinese name at the right.
+   The font file holds only the characters of the poem, so new characters need a new file */
+@font-face{font-family:Brush;src:url(../fonts/brush.woff2) format("woff2");font-display:swap}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 clamp(20px,2.6vw,40px) 28px}
+footer p{white-space:nowrap;color:var(--soft);font-size:15px}
+.poem{display:flex;flex-direction:row-reverse;gap:9px;color:var(--title);font:34px/1.05 Brush,"Xingkai SC",KaiTi,serif;writing-mode:horizontal-tb}
+.poem span{display:flex;align-items:center;writing-mode:vertical-rl}
+.poem span:nth-child(2){margin-top:20px}
+.poem span:nth-child(3){margin-top:40px}
+.poem i{margin-top:9px;padding:4px 1px;border:1px solid;border-radius:3px;color:#c4606c;font:16px/1.05 Brush,KaiTi,serif}
 /* The wheat at the sides (wind.js), and the opening where the words fade in */
 .wind{position:fixed;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;opacity:0;overflow:hidden}
 .wind canvas{position:absolute;inset:0;width:100%;height:100%}
 @keyframes arrive{from{opacity:0;transform:translateY(16px)}}
 @keyframes appear{from{opacity:0}}
-.open header{animation:appear .85s .75s ease-out backwards}
+.open header,.open footer{animation:appear .85s .75s ease-out backwards}
 .open .hi>*,.open section{animation:arrive 1.1s .85s cubic-bezier(.2,.7,.3,1) backwards}
 .open .hi>:last-child{animation-delay:1s}
 .open section{animation-delay:1.15s}
-.open.now header,.open.now .hi>*,.open.now section{animation-duration:.4s;animation-delay:0s}
+.open.now header,.open.now footer,.open.now .hi>*,.open.now section{animation-duration:.4s;animation-delay:0s}
