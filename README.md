@@ -16,8 +16,8 @@ Plain HTML, CSS and a little JavaScript, hosted on GitHub Pages. There is nothin
 | `projects.html` | Projects page |
 | `css/style.css` | Colors, fonts and layout |
 | `js/wind.js` | The wheat, and the opening when the page loads |
-| `images/` | Photo, background pictures and the pages of my paper |
-| `files/` | My two mock trial papers as PDFs |
+| `images/` | Photo, background pictures and the pages of my reports |
+| `files/` | My two trial reports as PDFs |
 
 To see it on your own computer, download the files and open `index.html` in a browser.
 
